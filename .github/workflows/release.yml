@@ -1,0 +1,134 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to build (e.g. v1.0.0)
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+      - name: Tests
+        run: |
+          cargo test -p modcheckpoint-core
+          npm test
+      - name: Build installer
+        run: npx tauri build --bundles nsis
+      - name: Verify app and installer
+        shell: pwsh
+        run: |
+          $exe = "target/release/modcheckpoint.exe"
+          $p = Start-Process $exe -ArgumentList "--self-test","built.json" -Wait -PassThru
+          Get-Content built.json
+          if ($p.ExitCode -ne 0) { throw "self-test of built exe failed" }
+          $setup = Get-ChildItem target/release/bundle/nsis/*-setup.exe | Select-Object -First 1
+          Write-Output "Installer: $($setup.Name)"
+          # Real silent install (per-user), self-test the installed app, then uninstall.
+          $p = Start-Process $setup.FullName -ArgumentList "/S" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer failed: $($p.ExitCode)" }
+          $installed = Get-ChildItem "$env:LOCALAPPDATA\ModCheckpoint" -Recurse -Filter "*.exe" | Where-Object { $_.Name -notmatch "uninstall" } | Select-Object -First 1
+          if (-not $installed) { throw "installed app not found" }
+          Write-Output "Installed: $($installed.FullName)"
+          $p = Start-Process $installed.FullName -ArgumentList "--self-test","installed.json" -Wait -PassThru
+          Get-Content installed.json
+          if ($p.ExitCode -ne 0) { throw "self-test of installed app failed" }
+          $un = Get-ChildItem "$env:LOCALAPPDATA\ModCheckpoint" -Recurse -Filter "uninstall*.exe" | Select-Object -First 1
+          if ($un) { Start-Process $un.FullName -ArgumentList "/S" -Wait | Out-Null }
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item $setup.FullName out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/*
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - run: cargo test -p modcheckpoint-core
+      - name: Build AppImage and .deb
+        run: npx tauri build --bundles appimage,deb
+      - name: Verify
+        run: |
+          ./target/release/modcheckpoint --self-test report.json
+          cat report.json
+          mkdir -p out
+          cp target/release/bundle/appimage/*.AppImage out/
+          cp target/release/bundle/deb/*.deb out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: out/*
+
+  publish:
+    needs: [windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Release notes
+        run: |
+          VER="${TAG#v}"
+          awk -v v="$VER" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          cat >> notes.md <<'EOF'
+
+          ### Downloads
+          - **Windows:** `ModCheckpoint_*_x64-setup.exe` (per-user install, no admin rights needed)
+          - **Linux:** `.AppImage` or `.deb` (built and self-tested in CI, not yet hand-tested)
+
+          Verify downloads with `SHA256SUMS.txt`. The installer isn't code-signed yet: if SmartScreen appears, choose *More info → Run anyway*.
+          EOF
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/* --clobber
+          else
+            gh release create "$TAG" artifacts/* --title "ModCheckpoint $TAG" --notes-file notes.md
+          fi

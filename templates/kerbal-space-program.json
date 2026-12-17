@@ -1,0 +1,10 @@
+{
+  "id": "kerbal-space-program",
+  "name": "Kerbal Space Program",
+  "steamAppId": 220200,
+  "processNames": ["KSP_x64.exe", "KSP.exe"],
+  "folders": [
+    { "label": "GameData (mods)", "path": "{install}/GameData", "excludes": ["Squad/**", "SquadExpansion/**"] }
+  ],
+  "notes": "Stock (Squad) assets are excluded."
+}

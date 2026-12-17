@@ -1,0 +1,40 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the exact error message if there was one.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Add game…\n2. Save checkpoint…\n3. Restore…"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ModCheckpoint version
+      placeholder: "1.0.0 (Settings → bottom of the page)"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 23H2
+  - type: input
+    id: game
+    attributes:
+      label: Game, store and mod manager
+      placeholder: Fallout 4 (Steam) with Mod Organizer 2
+  - type: textarea
+    id: data
+    attributes:
+      label: Did you lose any files?
+      description: If files are missing, don't delete anything yet. Your safety checkpoints are in the timeline; mention it here and we'll help.

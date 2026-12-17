@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModCheckpoint: save points for your game mods (free, offline)</title>
+<meta name="description" content="ModCheckpoint is a free, open-source Windows app that snapshots your game mod folders, shows what changed and safely restores a working mod setup in one click. Git for modding, without Git.">
+<meta name="keywords" content="mod backup, mod manager backup, restore mods, skyrim mod backup, mod load order backup, game mod snapshots, git for modding, modding tool">
+<meta property="og:title" content="ModCheckpoint: save points for your game mods">
+<meta property="og:description" content="Snapshot your mod folders, see what changed, roll back to a working setup in one click. Free, offline, open source.">
+<meta property="og:image" content="https://12coolmuy.github.io/ModCheckpoint/img/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#0b0e15; --bg2:#10141e; --surface:#161b26; --line:#252d3c; --text:#e7eaf0; --muted:#a3adbf; --blue:#66c0f4; --green:#3ee08f; --amber:#f5b041; --red:#ff5f6d; --violet:#a78bfa;
+    font-family: "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
+  * { box-sizing: border-box; } html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  a { color: inherit; } .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; text-decoration:none; }
+  .brand img { width:34px; height:34px; } nav .links a { color:var(--muted); text-decoration:none; margin-left:22px; font-size:15px; } nav .links a:hover { color:var(--text); }
+  header { background: radial-gradient(900px 480px at 80% 0%, rgba(102,192,244,.18), transparent 60%), radial-gradient(700px 400px at 0% 100%, rgba(62,224,143,.08), transparent 60%), linear-gradient(180deg,#121a2b,var(--bg)); }
+  .hero { text-align:center; padding:50px 0 30px; }
+  .pill { display:inline-flex; gap:8px; padding:6px 14px; border-radius:99px; font-size:14px; font-weight:600; background:rgba(62,224,143,.1); color:var(--green); border:1px solid rgba(62,224,143,.25); }
+  h1 { font-size:clamp(38px,6vw,66px); line-height:1.04; letter-spacing:-1.6px; margin:18px auto 16px; max-width:900px; }
+  h1 .g { background:linear-gradient(90deg,var(--blue),var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:20px; color:var(--muted); max-width:700px; margin:0 auto; }
+  .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:30px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:16px 26px; border-radius:13px; font-weight:700; font-size:17px; text-decoration:none; transition: transform .15s, filter .15s, background .15s; }
+  .btn.play { background:linear-gradient(180deg,#5cf2a8,#18b877); color:#052015; box-shadow:0 12px 34px -10px rgba(62,224,143,.7); }
+  .btn.play:hover { filter:brightness(1.07); transform:translateY(-1px); }
+  .btn.ghost { border:1px solid var(--line); background:rgba(255,255,255,.03); } .btn.ghost:hover { background:rgba(255,255,255,.07); }
+  .btn svg { width:20px; height:20px; }
+  .small { color:var(--muted); font-size:14px; margin-top:14px; } .small a { color:var(--blue); }
+  .shot { margin:34px auto 0; max-width:1080px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.1); box-shadow:0 40px 120px -30px rgba(0,0,0,.85); }
+  .shot img { display:block; width:100%; height:auto; }
+  section { padding:84px 0; } h2 { font-size:clamp(28px,4vw,40px); letter-spacing:-.8px; margin:0 0 12px; text-align:center; }
+  .sub { color:var(--muted); text-align:center; max-width:680px; margin:0 auto 44px; font-size:18px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card h3 { margin:12px 0 6px; font-size:18px; } .card p { margin:0; color:var(--muted); font-size:15.5px; }
+  .ico { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-size:22px; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
+  .split img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); }
+  .checks { list-style:none; padding:0; margin:0; }
+  .checks li { padding:11px 0 11px 34px; position:relative; border-bottom:1px solid var(--line); color:var(--muted); }
+  .checks li b { color:var(--text); }
+  .checks li::before { content:"✓"; position:absolute; left:0; top:11px; width:22px; height:22px; border-radius:50%; background:rgba(62,224,143,.15); color:var(--green); display:grid; place-items:center; font-size:13px; font-weight:800; }
+  .games { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .games span { padding:9px 15px; border:1px solid var(--line); border-radius:99px; background:var(--surface); color:var(--muted); font-size:15px; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:s; }
+  .step { position:relative; padding-top:58px; } .step::before { counter-increment:s; content:counter(s); position:absolute; top:20px; left:24px; width:28px; height:28px; border-radius:8px; background:rgba(102,192,244,.15); color:var(--blue); display:grid; place-items:center; font-weight:800; }
+  details { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:650; } details p { color:var(--muted); margin:10px 0 0; }
+  footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; } footer a { color:var(--muted); }
+  @media (max-width:880px) { .grid3,.split,.steps { grid-template-columns:1fr; } nav .links a:not(.gh) { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="img/logo-64.png" alt="">ModCheckpoint</a>
+      <div class="links"><a href="#features">Features</a><a href="#safety">Safety</a><a href="#games">Games</a><a href="#faq">FAQ</a><a class="gh" href="https://github.com/12coolmuy/ModCheckpoint">GitHub</a></div>
+    </nav>
+    <div class="hero">
+      <span class="pill">● Free · Open source · Works offline</span>
+      <h1>Save points for <span class="g">your game mods.</span></h1>
+      <p class="lead">Snapshot your mod folders, see exactly what changed, and roll back to a setup that worked in one click. Git for modding, without having to learn Git.</p>
+      <div class="cta">
+        <a class="btn play" id="download" href="https://github.com/12coolmuy/ModCheckpoint/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn ghost" href="https://github.com/12coolmuy/ModCheckpoint">View on GitHub</a>
+      </div>
+      <p class="small" id="dl-note">Windows 10/11 · per-user installer, no admin rights · <a href="https://github.com/12coolmuy/ModCheckpoint/releases/latest">all downloads, Linux &amp; checksums</a></p>
+      <div class="shot"><img src="img/timeline.png" alt="ModCheckpoint timeline with stable, experimental and broken checkpoints" width="1984" height="1307"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <h2>Mod freely. Undo anything.</h2>
+    <p class="sub">One bad mod or update shouldn't cost you a working game. ModCheckpoint keeps every version of your setup.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico" style="background:rgba(102,192,244,.14)">🏁</div><h3>Checkpoints</h3><p>Save your mod setup with a name and notes. Mark it Stable, Experimental or Broken so you always know which one worked.</p></div>
+      <div class="card"><div class="ico" style="background:rgba(167,139,250,.14)">🕓</div><h3>Visual timeline</h3><p>Every checkpoint on a timeline with what was added, changed and removed, plus a live view of unsaved changes.</p></div>
+      <div class="card"><div class="ico" style="background:rgba(62,224,143,.14)">↩️</div><h3>One-click restore</h3><p>Restore a whole checkpoint or a single file. Your current files are saved first, so every restore can be undone.</p></div>
+      <div class="card"><div class="ico" style="background:rgba(245,176,65,.14)">⚖️</div><h3>Compare &amp; diff</h3><p>Compare any two checkpoints and see line-by-line changes in INI, JSON, XML and load-order files.</p></div>
+      <div class="card"><div class="ico" style="background:rgba(255,95,109,.12)">▶️</div><h3>Play button</h3><p>Launch through Steam or a mod loader, with a checkpoint saved automatically first. Crash? You know exactly what changed.</p></div>
+      <div class="card"><div class="ico" style="background:rgba(102,192,244,.14)">🗂️</div><h3>Profiles</h3><p>Keep separate setups like Vanilla+, Survival and Multiplayer for the same game, and switch safely.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>No Git knowledge needed</h2>
+    <p class="sub">If you've used a save point in a game, you already understand ModCheckpoint.</p>
+    <div class="steps">
+      <div class="card step"><h3>Add your game</h3><p>Pick it from your Steam library or choose its mod folders.</p></div>
+      <div class="card step"><h3>Save a checkpoint</h3><p>While everything works. Call it “All good” and mark it Stable.</p></div>
+      <div class="card step"><h3>Mod away</h3><p>Use your usual tools. The Changes tab shows what they did.</p></div>
+      <div class="card step"><h3>Broke it? Restore.</h3><p>Pick the last Stable checkpoint and press Restore.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap split">
+    <div>
+      <h2 style="text-align:left">Built so it can't make things worse</h2>
+      <p class="sub" style="text-align:left;margin-left:0">Reliability comes before features.</p>
+      <ul class="checks">
+        <li><b>Verified before restore:</b> every backed-up file is re-checked against its hash before anything changes.</li>
+        <li><b>Safety checkpoint first:</b> your current files are saved before every restore and profile switch.</li>
+        <li><b>Atomic, crash-safe writes</b> with a restore journal, so an interrupted restore can be undone.</li>
+        <li><b>Only your chosen folders.</b> Symbolic links and junctions are never followed.</li>
+        <li><b>Deduplicated storage:</b> identical files are stored once.</li>
+        <li><b>100% offline:</b> no accounts, telemetry, ads or game injection.</li>
+      </ul>
+    </div>
+    <img src="img/diff.png" alt="Line-by-line comparison of a mod config file" width="1984" height="1307">
+  </div>
+</section>
+
+<section id="games" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Works with any game</h2>
+    <p class="sub">If its mods live in folders, ModCheckpoint can protect them. These games come with community templates that already know the folders:</p>
+    <div class="games">
+      <span>Skyrim Special Edition</span><span>Fallout 4</span><span>Stardew Valley</span><span>RimWorld</span><span>Cities: Skylines</span><span>Baldur's Gate 3</span><span>Cyberpunk 2077</span><span>The Witcher 3</span><span>Valheim</span><span>Kerbal Space Program</span><span>Bannerlord</span><span>Minecraft: Java</span>
+    </div>
+    <p class="small" style="text-align:center">Templates are community-maintained. <a href="https://github.com/12coolmuy/ModCheckpoint/blob/main/docs/ADDING_GAMES.md">Add any other game in a minute, or write a template.</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Questions</h2>
+    <p class="sub">The short answers.</p>
+    <details><summary>Is it a mod manager?</summary><p>No. Keep using Vortex, Mod Organizer 2, r2modman or manual installs. ModCheckpoint sits next to them and remembers what your folders looked like. With MO2, track its mods and profiles folders.</p></details>
+    <details><summary>How much disk space does it need?</summary><p>The first checkpoint copies the tracked folders once. After that only new or changed files are stored, and identical files are never stored twice. The Storage page shows usage and cleans up old automatic checkpoints.</p></details>
+    <details><summary>Can it get me banned in online games?</summary><p>ModCheckpoint never touches running games: no injection, no memory access, no anti-cheat interaction. It only copies files in folders you choose, and it warns you to close the game before restoring.</p></details>
+    <details><summary>Windows says the installer is unrecognized.</summary><p>The installer isn't code-signed yet, so SmartScreen may warn you. Choose More info → Run anyway. Every release is built by a public GitHub Actions workflow and has SHA-256 checksums.</p></details>
+    <details><summary>Linux? Mac?</summary><p>Linux AppImage and .deb packages are built and self-tested in CI but not hand-tested yet. macOS isn't supported yet.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ModCheckpoint · MIT License · Not affiliated with Valve or any game developer · This site has no cookies or trackers.</span>
+    <span><a href="https://github.com/12coolmuy/ModCheckpoint">Source</a> · <a href="https://github.com/12coolmuy/ModCheckpoint/releases">Releases</a> · <a href="https://github.com/12coolmuy/ModCheckpoint/blob/main/THIRD_PARTY_NOTICES.md">Notices</a></span>
+  </div>
+</footer>
+<script>
+  // Point the button straight at the latest Windows installer (falls back to the releases page).
+  fetch("https://api.github.com/repos/12coolmuy/ModCheckpoint/releases/latest")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((rel) => {
+      const a = rel && rel.assets.find((x) => /x64-setup\.exe$/.test(x.name));
+      if (a) {
+        document.getElementById("download").href = a.browser_download_url;
+        document.getElementById("download").lastChild.textContent = " Download for Windows (" + rel.tag_name + ")";
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

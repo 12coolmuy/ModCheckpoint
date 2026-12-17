@@ -1,0 +1,12 @@
+{
+  "id": "fallout4",
+  "name": "Fallout 4",
+  "steamAppId": 377160,
+  "processNames": ["Fallout4.exe", "Fallout4Launcher.exe", "f4se_loader.exe"],
+  "folders": [
+    { "label": "Data (mods)", "path": "{install}/Data", "excludes": ["Fallout4 - *.ba2", "Fallout4.esm", "DLC*.esm", "DLC*.ba2", "DLC*.cdx", "cc*.esl", "cc*.esm", "cc*.ba2", "Video/**"] },
+    { "label": "Load order (plugins.txt)", "path": "{localappdata}/Fallout4" },
+    { "label": "INI settings", "path": "{documents}/My Games/Fallout4", "excludes": ["Saves/**"] }
+  ],
+  "notes": "Base-game, DLC and Creation Club archives are excluded. Mod Organizer 2 users should track MO2's folders instead."
+}

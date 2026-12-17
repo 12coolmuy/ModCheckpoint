@@ -1,0 +1,12 @@
+{
+  "id": "rimworld",
+  "name": "RimWorld",
+  "steamAppId": 294100,
+  "processNames": ["RimWorldWin64.exe", "RimWorldLinux"],
+  "folders": [
+    { "label": "Local mods", "path": "{install}/Mods" },
+    { "label": "Mod list & config", "path": "{localappdatalow}/Ludeon Studios/RimWorld by Ludeon Studios/Config" },
+    { "label": "Steam Workshop mods", "path": "{workshop}", "kind": "workshop" }
+  ],
+  "notes": "ModsConfig.xml (your active mod list and order) is in the Config folder. Workshop mods are tracked for changes only."
+}

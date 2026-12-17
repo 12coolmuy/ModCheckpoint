@@ -1,0 +1,10 @@
+{
+  "id": "bannerlord",
+  "name": "Mount & Blade II: Bannerlord",
+  "steamAppId": 261550,
+  "processNames": ["Bannerlord.exe", "TaleWorlds.MountAndBlade.Launcher.exe"],
+  "folders": [
+    { "label": "Modules", "path": "{install}/Modules", "excludes": ["Native/**", "SandBox/**", "SandBoxCore/**", "StoryMode/**", "CustomBattle/**", "BirthAndDeath/**", "Multiplayer/**"] }
+  ],
+  "notes": "Official modules are excluded so only mods are stored."
+}

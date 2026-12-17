@@ -1,0 +1,33 @@
+name: Game template request / correction
+description: Ask for a game template, or report wrong folder locations in an existing one
+labels: ["game template"]
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: Name and Steam app ID if known
+    validations:
+      required: true
+  - type: input
+    id: store
+    attributes:
+      label: Store / version
+      placeholder: Steam, GOG, Xbox app…
+  - type: textarea
+    id: folders
+    attributes:
+      label: Where do mods and mod settings live?
+      description: Paths on your PC (replace your user name with "you"), plus files like load-order lists.
+    validations:
+      required: true
+  - type: textarea
+    id: exclude
+    attributes:
+      label: Files that should NOT be backed up
+      description: Base-game archives, saves, caches…
+  - type: input
+    id: process
+    attributes:
+      label: Game process name(s)
+      placeholder: Game.exe (Task Manager → Details)

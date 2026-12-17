@@ -1,0 +1,10 @@
+{
+  "id": "stardew-valley",
+  "name": "Stardew Valley",
+  "steamAppId": 413150,
+  "processNames": ["Stardew Valley.exe", "StardewModdingAPI.exe", "StardewValley.exe"],
+  "folders": [
+    { "label": "SMAPI Mods", "path": "{install}/Mods" }
+  ],
+  "notes": "Requires SMAPI. Each mod's config.json lives inside its folder, so configs are included."
+}

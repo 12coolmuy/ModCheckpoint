@@ -1,0 +1,12 @@
+{
+  "id": "witcher-3",
+  "name": "The Witcher 3: Wild Hunt",
+  "steamAppId": 292030,
+  "processNames": ["witcher3.exe"],
+  "folders": [
+    { "label": "Mods", "path": "{install}/Mods" },
+    { "label": "DLC folder", "path": "{install}/dlc", "excludes": ["dlc1/**", "dlc2/**", "dlc3/**", "dlc4/**", "dlc5/**", "dlc6/**", "dlc7/**", "dlc8/**", "dlc9/**", "dlc10/**", "dlc11/**", "dlc12/**", "dlc13/**", "dlc14/**", "dlc15/**", "dlc16/**", "bob/**", "ep1/**", "dlcnewreplacers/**", "kaer_morhen_dlc/**"] },
+    { "label": "Settings", "path": "{documents}/The Witcher 3", "excludes": ["gamesaves/**"] }
+  ],
+  "notes": "Official DLC folders are excluded from the DLC folder; mod-added dlc folders are tracked."
+}

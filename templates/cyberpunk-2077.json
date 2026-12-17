@@ -1,0 +1,13 @@
+{
+  "id": "cyberpunk-2077",
+  "name": "Cyberpunk 2077",
+  "steamAppId": 1091500,
+  "processNames": ["Cyberpunk2077.exe"],
+  "folders": [
+    { "label": "Archive mods", "path": "{install}/archive/pc/mod" },
+    { "label": "CET / plugins", "path": "{install}/bin/x64/plugins" },
+    { "label": "Redscript (r6)", "path": "{install}/r6" },
+    { "label": "RED4ext", "path": "{install}/red4ext" }
+  ],
+  "notes": "Only folders that exist on your PC are added. Frameworks you haven't installed are skipped."
+}

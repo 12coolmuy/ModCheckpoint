@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ModCheckpoint",
+  "version": "1.0.0",
+  "identifier": "io.github.modcheckpoint",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "ModCheckpoint",
+        "width": 1320,
+        "height": 840,
+        "minWidth": 1040,
+        "minHeight": 660,
+        "backgroundColor": "#0d1017",
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
+    "publisher": "ModCheckpoint contributors",
+    "copyright": "MIT License",
+    "category": "Utility",
+    "shortDescription": "Save points for your game mods",
+    "longDescription": "ModCheckpoint takes snapshots of your game's mod and config folders so you can see what changed and safely roll back to a configuration that worked. Offline, no accounts.",
+    "licenseFile": "../LICENSE",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

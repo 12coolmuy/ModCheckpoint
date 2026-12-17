@@ -1,0 +1,11 @@
+{
+  "id": "cities-skylines",
+  "name": "Cities: Skylines",
+  "steamAppId": 255710,
+  "processNames": ["Cities.exe"],
+  "folders": [
+    { "label": "Local mods", "path": "{localappdata}/Colossal Order/Cities_Skylines/Addons/Mods" },
+    { "label": "Steam Workshop items", "path": "{workshop}", "kind": "workshop" }
+  ],
+  "notes": "Workshop subscriptions are tracked for changes only; Steam manages those files."
+}

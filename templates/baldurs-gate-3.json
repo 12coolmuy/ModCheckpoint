@@ -1,0 +1,11 @@
+{
+  "id": "baldurs-gate-3",
+  "name": "Baldur's Gate 3",
+  "steamAppId": 1086940,
+  "processNames": ["bg3.exe", "bg3_dx11.exe"],
+  "folders": [
+    { "label": "Mods (.pak files)", "path": "{localappdata}/Larian Studios/Baldur's Gate 3/Mods" },
+    { "label": "Mod settings (modsettings.lsx)", "path": "{localappdata}/Larian Studios/Baldur's Gate 3/PlayerProfiles/Public", "excludes": ["Savegames/**"] }
+  ],
+  "notes": "Save games are excluded. modsettings.lsx stores your active mods and load order."
+}

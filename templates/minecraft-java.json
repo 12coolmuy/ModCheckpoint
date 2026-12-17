@@ -1,0 +1,10 @@
+{
+  "id": "minecraft-java",
+  "name": "Minecraft: Java Edition",
+  "processNames": [],
+  "folders": [
+    { "label": "Mods", "path": "{appdata}/.minecraft/mods" },
+    { "label": "Mod configs", "path": "{appdata}/.minecraft/config" }
+  ],
+  "notes": "Not a Steam game, so add it manually from this template. Minecraft runs as javaw.exe, which is shared with other Java programs, so running-game detection is off by default; add javaw.exe yourself if you want it."
+}

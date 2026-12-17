@@ -1,0 +1,12 @@
+{
+  "id": "skyrim-se",
+  "name": "The Elder Scrolls V: Skyrim Special Edition",
+  "steamAppId": 489830,
+  "processNames": ["SkyrimSE.exe", "SkyrimSELauncher.exe", "skse64_loader.exe"],
+  "folders": [
+    { "label": "Data (mods)", "path": "{install}/Data", "excludes": ["Skyrim - *.bsa", "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "_ResourcePack.*", "cc*.esl", "cc*.esm", "cc*.bsa", "Video/**"] },
+    { "label": "Load order (plugins.txt)", "path": "{localappdata}/Skyrim Special Edition" },
+    { "label": "INI settings", "path": "{documents}/My Games/Skyrim Special Edition", "excludes": ["Saves/**", "SKSE/*.log"] }
+  ],
+  "notes": "Base-game and Creation Club archives are excluded (Steam's 'Verify integrity' restores them). If you use Mod Organizer 2, track MO2's mods and profiles folders instead of Data."
+}

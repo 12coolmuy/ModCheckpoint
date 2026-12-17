@@ -1,0 +1,10 @@
+{
+  "id": "valheim",
+  "name": "Valheim",
+  "steamAppId": 892970,
+  "processNames": ["valheim.exe"],
+  "folders": [
+    { "label": "BepInEx (plugins & config)", "path": "{install}/BepInEx", "excludes": ["cache/**", "LogOutput.log*"] }
+  ],
+  "notes": "For BepInEx-based mods. Thunderstore/r2modman users: track the r2modman profile folder instead."
+}
